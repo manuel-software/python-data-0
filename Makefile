@@ -24,7 +24,10 @@ docs-serve: web ## live-reload docs at http://localhost:3000
 e2e: docs ## Playwright on the built site (SITE_URL=... for the live one)
 	cd web && npx playwright test
 
+clean: ## remove build outputs (site, runner, generated pages)
+	rm -rf site .serve web/dist website/out website/.next web/src/data.gen.json docs/module-*.mdx docs/assets/figures
+
 help: ## list targets
 	@grep -E '^[a-z0-9_-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 12
 
-.PHONY: test lint hub web docs docs-serve e2e help
+.PHONY: test lint hub web docs docs-serve e2e clean help
