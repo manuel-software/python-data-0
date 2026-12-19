@@ -50,6 +50,8 @@ def sort_set(match: re.Match) -> str:
 
 
 def normalise(text: str) -> str:
+    # absolute paths differ between machines: show them from the repo root
+    text = text.replace(str(ROOT) + "/", "<repo>/")
     for pattern, repl in NORMALISE:
         text = pattern.sub(repl, text)
     text = SET_OF_STRINGS.sub(sort_set, text)

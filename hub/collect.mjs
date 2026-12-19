@@ -38,7 +38,7 @@ for (const [n, m] of Object.entries(meta)) {
     const dataFiles = all.filter((f) => !SOURCE.test(f) && /\.(csv|jpe?g|png)$/.test(f)).map((f) => ({ name: f, bytes: statSync(join(dir, ex, f)).size }));
     const runnable = !Object.values(files).some((s) => NEEDS.test(s));
     const exCases = cases.filter((c) => c.ex === ex).map((c) => {
-      const figs = readdirSync(join(dir, "tests/out/figures")).filter((f) => f.startsWith(`${c.name}-`) && f.endsWith(".png")).sort();
+      const figs = (existsSync(join(dir, "tests/out/figures")) ? readdirSync(join(dir, "tests/out/figures")) : []).filter((f) => f.startsWith(`${c.name}-`) && f.endsWith(".png")).sort();
       const urls = figs.map((f) => { const out = `m${n}-${f}`; copyFileSync(join(dir, "tests/out/figures", f), join(figOut, out)); figures++; return `assets/figures/${out}`; });
       return { name: c.name, command: c.command, about: c.about, stdout: readFileSync(join(dir, "tests/out", `${c.name}.txt`), "utf8"), figures: urls };
     });
