@@ -1,0 +1,2 @@
+Seconds since January 1, 1970: <now> or <now> in scientific notation
+<today>

@@ -1,0 +1,4 @@
+['Hello', 'World!']
+('Hello', 'Belgium!')
+{'Brussels!', 'Hello'}
+{'Hello': 'Campus 19!'}

@@ -1,0 +1,37 @@
+---
+title: Five modules of Python
+description: "Twenty-nine small Python exercises in five modules, from types and packaging to numpy images, pandas plots, classes and closures, each tested against recorded runs."
+---
+
+<Hero
+  label="python modules"
+  title={<>Five modules<br />of Python.</>}
+  lead="A personal learning project: twenty-nine small exercises that go from built-in types to numpy, pandas and matplotlib, then to classes, closures and decorators. Each module is its own repository, every exercise runs in CI against a recorded output, and the pure-Python ones run again in your browser with Pyodide."
+  image="assets/runner.png"
+  imageAlt="The runner: module and exercise buttons, Python output from Pyodide, and the source with highlighting"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/python-0-starting"
+/>
+
+<Spec items={[["language", "Python 3.10, flake8 clean"], ["modules", "5 repositories, 29 exercises"], ["tests", "recorded output and saved plots"], ["browser", "Pyodide runs the real code"]]} />
+
+## The modules
+
+| Module | Topic | Exercises |
+| --- | --- | --- |
+| [0](/module-0/) | Starting | containers, time, types, nothing, odd or even, counting, filter, Morse, progress bar, a package |
+| [1](/module-1/) | Arrays | BMI, slicing, loading, zooming, rotating and filtering an image |
+| [2](/module-2/) | Data tables | a CSV loader, life expectancy, population, GDP against life expectancy |
+| [3](/module-3/) | Object-oriented Python | abstract classes, two families, the diamond, a vector calculator, static methods |
+| [4](/module-4/) | Data-oriented Python | statistics with `**kwargs`, closures, a call-limit decorator, a dataclass |
+
+## Quick start
+
+```bash
+git clone https://github.com/mlrcbsousa/python-1-array.git && cd python-1-array
+pip install -r requirements.txt
+(cd ex05 && python tester.py)   # each exercise runs from its folder
+python tests/run.py             # every recorded case
+```
+
+Or [open the runner](/demo/): pick a module and an exercise, read the code, change the command and press **Run**. Exercises that need numpy, pandas or matplotlib show their recorded output and plots instead.

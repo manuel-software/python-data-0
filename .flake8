@@ -1,0 +1,2 @@
+[flake8]
+exclude = .git,__pycache__,node_modules,modules,site,.serve,web,website
