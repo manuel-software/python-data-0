@@ -1,12 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ft_package"
 version = "0.0.1"
 description = "A sample test package"
 readme = "README.md"
-authors = [{name = "msousa", email = "msousa@student.s19.be"}]
-license = {file = "LICENSE"}
+authors = [{name = "Manuel Sousa"}]
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 classifiers = []
 
 [project.urls]
-"Homepage" = "https://github.com/msousa/ft_package"
+"Homepage" = "https://github.com/mlrcbsousa/python-0-starting/tree/main/ex09"

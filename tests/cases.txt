@@ -1,0 +1,18 @@
+# name | exercise | command (run as `python <command>` in the exercise folder) | what it shows
+hello        | ex00 | Hello.py                          | list, tuple, set and dict, each changed in its own way
+time         | ex01 | format_ft_time.py                 | seconds since the epoch, with thousands separators and in scientific notation
+types        | ex02 | tester.py                         | the type of each value, or "Type not found"
+null         | ex03 | tester.py                         | every kind of "nothing" Python has, told apart
+even         | ex04 | whatis.py 14                      | an even number
+odd          | ex04 | whatis.py -5                      | a negative odd number
+not-int      | ex04 | whatis.py Hi!                     | not an integer
+two-args     | ex04 | whatis.py 13 5                    | more than one argument
+no-args      | ex04 | whatis.py                         | no argument: prints nothing
+count        | ex05 | building.py "Python 3.0, released in 2008, was a major revision that is not completely backward-compatible with earlier versions. Python 2 was discontinued with version 2.7.18 in 2020." | counts upper, lower, punctuation, spaces and digits
+filter       | ex06 | filterstring.py "Hello the World" 4 | words longer than 4 characters, with a hand-written filter
+filter-bad   | ex06 | filterstring.py "Hello the World" four | the length is not a number
+sos          | ex07 | sos.py "sos"                      | Morse code
+sos-phrase   | ex07 | sos.py "hello world 42"           | letters, digits and spaces
+sos-bad      | ex07 | sos.py "h$llo"                    | a character Morse cannot encode
+progress     | ex08 | tester.py                         | a hand-written progress bar next to tqdm's
+package      | ex09 | -c "from ft_package import count_in_list; print(count_in_list(['toto', 'tata', 'toto'], 'toto')); print(count_in_list(['toto', 'tata', 'toto'], 'tutu'))" | the package's function, imported like any module

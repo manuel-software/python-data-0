@@ -1,0 +1,50 @@
+---
+title: Testing
+description: "How every exercise is checked: recorded runs compared after normalising addresses, dates and set order, flake8, saved plots, and the same cases replayed in the browser."
+---
+
+Each module repository has the same `tests/run.py`. It reads `tests/cases.txt`, runs every case with Python 3.10 in the exercise's folder and compares standard output and error with `tests/out/<case>.txt`.
+
+## A case
+
+One line per case in `tests/cases.txt`:
+
+```text
+name   | folder | command                     | what it shows
+sos    | ex07   | sos.py "sos"                | letters to Morse
+filter | ex06   | filterstring.py "a b" 1     | words longer than N
+```
+
+The command runs as `python <command>`. A nonzero exit adds `[exit N]` to the recording.
+
+```bash
+python tests/run.py               # every case
+python tests/run.py sos filter    # some cases
+python tests/run.py --update sos  # record again after a change, then read the diff
+```
+
+## What is normalised
+
+Some output changes from run to run, so it is rewritten before the comparison:
+
+| Output | Becomes |
+| --- | --- |
+| object addresses (`at 0x7f3a…`) | `at 0x…` |
+| random ids (`id='…'`) | `id='<random>'` |
+| seconds since the epoch, today's date | `<now>`, `<today>` |
+| tqdm times and rates | `MM:SS<MM:SS, N it/s` |
+| a printed set of strings | its items in sorted order |
+
+`PYTHONHASHSEED=0` keeps the rest stable. Output is read as bytes, so a progress bar that redraws with `\r` keeps only the last frame of each line.
+
+## Plots
+
+`tests/shim/sitecustomize.py` replaces `plt.show()`: every open figure is saved to `tests/out/figures/<case>-<n>.png`. The plots on the module pages are those files.
+
+## In the browser
+
+The [runner](/demo/) loads Pyodide (CPython 3.10 compiled to WebAssembly), writes the exercise's files into a virtual folder and runs the same command. The same normalisation runs on the result, so a pure-Python case shows **match** when it gives the recorded output. The Playwright tests run every pure-Python case this way.
+
+## CI
+
+Every push runs flake8 and `tests/run.py`. Module 0 also builds the ex09 package into a wheel and installs it. The docs site checks out all five repositories, collects sources, recordings and plots, builds the runner and these pages, and tests them with Playwright on phones and desktops.

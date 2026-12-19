@@ -1,0 +1,46 @@
+---
+title: Development
+description: "How the hub is built: Make targets, collecting the five module repositories, the Pyodide runner and the docs site, and their Playwright tests."
+---
+
+## Make targets
+
+```bash
+make test       # tests/run.py: recorded cases of module 0
+make lint       # flake8
+make hub        # collect the five modules (needs ../python-N-* or MODULES_DIR)
+make web        # the runner in web/dist
+make docs       # this site in site/, runner at /demo/
+make e2e        # Playwright on the built site
+make help       # all targets
+```
+
+## How the hub is built
+
+`hub/collect.mjs` reads each module checkout (siblings `../python-1-array` to `../python-4-dod`, or `$MODULES_DIR/<repo>` in CI). For each exercise it takes the Python sources, the recorded cases and their plots. It writes:
+
+- `web/src/data.gen.json`, bundled into the runner;
+- `docs/module-N.mdx`, one page per module with every recorded case;
+- `docs/assets/figures/`, the saved plots.
+
+An exercise that imports numpy, pandas, matplotlib, Pillow or tqdm is marked as not runnable in the browser. The titles and descriptions live in `hub/modules.json`.
+
+## The runner
+
+`web/` is TypeScript bundled with esbuild into one page. Pyodide 0.22.1 comes from npm and is served next to it from `demo/pyodide/`, so nothing loads from a CDN. It loads on the first **Run**. Each run gets a fresh folder, and modules imported from it are dropped before the next run. Output and source are set with `textContent`, never parsed as HTML. The address keeps the module, exercise and case (`#4/ex02/call-limit`).
+
+## Tests
+
+`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (all 29 exercises, every pure-Python case reproduced in Pyodide, a custom command, recorded plots, the address).
+
+## Layout
+
+```text
+ex00/ … ex09/        exercises of module 0
+tests/run.py         recorded-run checker (same file in all five repos)
+tests/cases.txt      the cases; tests/out/ the recordings
+hub/                 modules.json and collect.mjs
+web/                 the runner
+website/             the docs site (Fumadocs)
+docs/                pages; module-N.mdx are generated
+```

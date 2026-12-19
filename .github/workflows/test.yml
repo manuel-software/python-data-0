@@ -1,0 +1,31 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: flake8
+        run: flake8 .
+      - name: Recorded cases
+        run: python tests/run.py
+      - name: Build the ex09 package
+        run: |
+          python -m build ex09 --outdir /tmp/dist
+          pip install /tmp/dist/*.whl
+          python -c "from ft_package import count_in_list; print(count_in_list(['a', 'b', 'a'], 'a'))"

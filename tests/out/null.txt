@@ -1,0 +1,7 @@
+Nothing: None <class 'NoneType'>
+Type not Found
+Zero: 0 <class 'int'>
+Empty: <class 'str'>
+Zero: False <class 'bool'>
+Type not Found
+1
