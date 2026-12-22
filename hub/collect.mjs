@@ -1,7 +1,7 @@
 // Collect the five module repos into the hub: exercise sources, the cases each
 // repo's tests/run.py checks in CI, their recorded output and saved figures.
 //
-//   node hub/collect.mjs     reads ../python-N-* (or $MODULES_DIR/python-N-*)
+//   node hub/collect.mjs     reads ../python-data-N (or $MODULES_DIR/python-data-N)
 //
 // Writes web/src/data.gen.json (the runner), docs/module-N.mdx (one page per
 // module) and docs/assets/figures/ (the plots).
@@ -12,7 +12,14 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const meta = JSON.parse(readFileSync(join(root, "hub/modules.json"), "utf8"));
 const owner = "mlrcbsousa";
-const dirOf = (m) => (m.repo === "python-0-starting" ? root : join(process.env.MODULES_DIR ?? join(root, ".."), m.repo));
+// A checkout is found by its repo name (python-data-N), or by an older
+// python-N-<topic> folder name next to this one.
+const dirOf = (n, m) => {
+  if (m.repo === "python-data-0") return root;
+  const base = process.env.MODULES_DIR ?? join(root, "..");
+  const old = existsSync(base) ? readdirSync(base).filter((d) => d.startsWith(`python-${n}-`)) : [];
+  return [m.repo, ...old].map((d) => join(base, d)).find((d) => existsSync(join(d, "ex00"))) ?? join(base, m.repo);
+};
 const SOURCE = /\.(py|toml)$|^build\.txt$/;
 // Exercises that import these need packages Pyodide does not ship by default:
 // the runner shows their recorded output instead of running them.
@@ -24,7 +31,7 @@ mkdirSync(figOut, { recursive: true });
 const data = { modules: {} };
 let total = 0, figures = 0;
 for (const [n, m] of Object.entries(meta)) {
-  const dir = dirOf(m);
+  const dir = dirOf(n, m);
   if (!existsSync(join(dir, "ex00"))) throw new Error(`module ${n}: no checkout at ${dir}`);
   const cases = readFileSync(join(dir, "tests/cases.txt"), "utf8").split("\n")
     .filter((l) => l.trim() && !l.trimStart().startsWith("#"))

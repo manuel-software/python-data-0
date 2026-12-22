@@ -1,12 +1,12 @@
 // Regression tests for the docs site and the browser demo.
 // - Locally and on PRs: serves ../site (built by `make docs`) on :8000 under
-//   the same base path as GitHub Pages (/python-0-starting/), so links are tested as deployed.
-// - After a deploy: SITE_URL=https://mlrcbsousa.github.io/python-0-starting/ tests the live site,
+//   the same base path as GitHub Pages (/python-data-0/), so links are tested as deployed.
+// - After a deploy: SITE_URL=https://mlrcbsousa.github.io/python-data-0/ tests the live site,
 //   and EXPECT_SHA makes it check that the live build is the deployed commit.
 import { defineConfig, devices } from "@playwright/test";
 
 const live = process.env.SITE_URL;
-const base = (process.env.DOCS_BASE_PATH ?? "/python-0-starting").replace(/\/$/, "");
+const base = (process.env.DOCS_BASE_PATH ?? "/python-data-0").replace(/\/$/, "");
 export default defineConfig({
   testDir: "e2e",
   timeout: 30_000,

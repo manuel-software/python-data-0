@@ -1,5 +1,5 @@
 {
-  "0": { "repo": "python-0-starting", "title": "Starting", "summary": "The basics: built-in types and how to change them, string formatting, argv, assertions, comprehensions, a hand-written filter and progress bar, and a package built with pyproject.toml.", "exercises": {
+  "0": { "repo": "python-data-0", "title": "Starting", "summary": "The basics: built-in types and how to change them, string formatting, argv, assertions, comprehensions, a hand-written filter and progress bar, and a package built with pyproject.toml.", "exercises": {
     "ex00": { "title": "Change each container", "about": "A list, a tuple, a set and a dict, each changed the way its type allows: assign, rebuild, remove and add, set a key." },
     "ex01": { "title": "Format the time", "about": "Seconds since the epoch with thousands separators and in scientific notation, and today's date, with f-strings and strftime." },
     "ex02": { "title": "Find the type", "about": "Prints a value's type, with a sentence for strings and \"Type not found\" for the rest." },
@@ -10,25 +10,25 @@
     "ex07": { "title": "Morse code", "about": "Encodes letters, digits and spaces to Morse with a dict, and refuses anything else." },
     "ex08": { "title": "Progress bar", "about": "A generator that draws a tqdm-style progress bar while it yields, next to the real tqdm." },
     "ex09": { "title": "A package", "about": "ft_package, built with pyproject.toml into a wheel and an sdist, then installed with pip." } } },
-  "1": { "repo": "python-1-array", "title": "Arrays", "summary": "numpy: BMI over two lists, slicing 2D data, and image processing by hand on RGB arrays: crop, greyscale, transpose and colour filters.", "exercises": {
+  "1": { "repo": "python-data-1", "title": "Arrays", "summary": "numpy: BMI over two lists, slicing 2D data, and image processing by hand on RGB arrays: crop, greyscale, transpose and colour filters.", "exercises": {
     "ex00": { "title": "BMI", "about": "BMI from lists of heights and weights with numpy, and which ones are over a limit; every kind of bad input is refused." },
     "ex01": { "title": "Slice a 2D array", "about": "Prints a family's shape before and after slicing, with Python's slice semantics." },
     "ex02": { "title": "Load an image", "about": "Loads a JPEG into an RGB array with Pillow and prints its shape and pixels." },
     "ex03": { "title": "Zoom", "about": "A 400×400 crop of the image turned grey with luminance weights, shown on its axes." },
     "ex04": { "title": "Rotate", "about": "The grey crop transposed with plain loops, without numpy's transpose." },
     "ex05": { "title": "Colour filters", "about": "Invert, red, green, blue and grey, each with array operations only." } } },
-  "2": { "repo": "python-2-datatable", "title": "Data tables", "summary": "pandas and matplotlib on open datasets: life expectancy, population and GDP per country from 1800 to 2100.", "exercises": {
+  "2": { "repo": "python-data-2", "title": "Data tables", "summary": "pandas and matplotlib on open datasets: life expectancy, population and GDP per country from 1800 to 2100.", "exercises": {
     "ex00": { "title": "Load a CSV", "about": "Loads a CSV into a DataFrame, prints its dimensions, and handles bad paths." },
     "ex01": { "title": "Life expectancy", "about": "Belgium's life expectancy from 1800 to 2100 as a line plot." },
     "ex02": { "title": "Population", "about": "Belgium and France population from 1800 to 2050, parsed from values like \"11.4M\"." },
     "ex03": { "title": "GDP and life expectancy", "about": "Every country in 1900 as a point: GDP per person (log scale) against life expectancy." } } },
-  "3": { "repo": "python-3-oop", "title": "Object-oriented Python", "summary": "Abstract classes, inheritance, multiple inheritance and the diamond problem, properties, operator overloading and static methods.", "exercises": {
+  "3": { "repo": "python-data-3", "title": "Object-oriented Python", "summary": "Abstract classes, inheritance, multiple inheritance and the diamond problem, properties, operator overloading and static methods.", "exercises": {
     "ex00": { "title": "An abstract class", "about": "Character is abstract (abc); Stark implements it, and Character itself cannot be built." },
     "ex01": { "title": "Two families", "about": "Baratheon and Lannister with their own __str__ and __repr__, and a class method that builds a Lannister." },
     "ex02": { "title": "The diamond", "about": "King inherits from both families; properties set and get its eyes and hair." },
     "ex03": { "title": "Calculator", "about": "A vector that overloads +, -, * and / with a scalar, and refuses to divide by zero." },
     "ex04": { "title": "Static methods", "about": "Dot product, vector sum and difference as static methods, with no instance." } } },
-  "4": { "repo": "python-4-dod", "title": "Data-oriented Python", "summary": "Functions as data: *args and **kwargs, closures, decorators with arguments, and dataclasses.", "exercises": {
+  "4": { "repo": "python-data-4", "title": "Data-oriented Python", "summary": "Functions as data: *args and **kwargs, closures, decorators with arguments, and dataclasses.", "exercises": {
     "ex00": { "title": "Statistics", "about": "Mean, median, quartiles, standard deviation and variance of *args, chosen by the values of **kwargs." },
     "ex01": { "title": "Closures", "about": "outer() returns a function that keeps its own value and applies a function to it on every call." },
     "ex02": { "title": "Call limit", "about": "A decorator with an argument that lets a function run N times, then prints an error." },

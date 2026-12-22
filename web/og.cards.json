@@ -1,7 +1,7 @@
 [
   {
     "out": "../docs/assets/og.jpg",
-    "path": "python-modules",
+    "path": "python-data",
     "title": ["Five modules", "of Python."],
     "meta": "types · packaging · numpy · pandas · classes · closures · decorators",
     "image": "../docs/assets/runner.png",
@@ -9,7 +9,7 @@
   },
   {
     "out": "../docs/assets/og-demo.jpg",
-    "path": "python-modules/demo",
+    "path": "python-data/demo",
     "title": ["Read it,", "then run it."],
     "meta": "Python in the browser · Pyodide runner",
     "image": "../docs/assets/runner.png",

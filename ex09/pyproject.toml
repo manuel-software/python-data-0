@@ -14,4 +14,4 @@ requires-python = ">=3.10"
 classifiers = []
 
 [project.urls]
-"Homepage" = "https://github.com/mlrcbsousa/python-0-starting/tree/main/ex09"
+"Homepage" = "https://github.com/mlrcbsousa/python-data-0/tree/main/ex09"

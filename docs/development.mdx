@@ -8,7 +8,7 @@ description: "How the hub is built: Make targets, collecting the five module rep
 ```bash
 make test       # tests/run.py: recorded cases of module 0
 make lint       # flake8
-make hub        # collect the five modules (needs ../python-N-* or MODULES_DIR)
+make hub        # collect the five modules (needs ../python-data-N or MODULES_DIR)
 make web        # the runner in web/dist
 make docs       # this site in site/, runner at /demo/
 make e2e        # Playwright on the built site
@@ -17,7 +17,7 @@ make help       # all targets
 
 ## How the hub is built
 
-`hub/collect.mjs` reads each module checkout (siblings `../python-1-array` to `../python-4-dod`, or `$MODULES_DIR/<repo>` in CI). For each exercise it takes the Python sources, the recorded cases and their plots. It writes:
+`hub/collect.mjs` reads each module checkout (siblings `../python-data-1` to `../python-data-4`, or `$MODULES_DIR/<repo>` in CI). For each exercise it takes the Python sources, the recorded cases and their plots. It writes:
 
 - `web/src/data.gen.json`, bundled into the runner;
 - `docs/module-N.mdx`, one page per module with every recorded case;

@@ -20,8 +20,8 @@ permissions:
 # GitHub Pages paths are case-sensitive and follow the repo name, so the base
 # path and canonical URL come from it (a rename then needs no code change).
 env:
-  DOCS_BASE_PATH: /${{ github.event.repository.name || 'python-0-starting' }}
-  SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name || 'python-0-starting' }}
+  DOCS_BASE_PATH: /${{ github.event.repository.name || 'python-data-0' }}
+  SITE_URL_CANONICAL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name || 'python-data-0' }}
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -45,7 +45,7 @@ jobs:
       - name: Check out the other four modules
         run: |
           mkdir -p modules
-          for r in python-1-array python-2-datatable python-3-oop python-4-dod; do
+          for r in python-data-1 python-data-2 python-data-3 python-data-4; do
             git clone --depth 1 "https://github.com/${{ github.repository_owner }}/$r" "modules/$r"
           done
       - name: Build docs + demo into site/

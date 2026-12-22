@@ -14,7 +14,7 @@ ft_set.remove("tutu!")
 ft_set.add("Brussels!")
 
 # Dictionary
-ft_dict["Hello"] = "Campus 19!"
+ft_dict["Hello"] = "Python!"
 
 print(ft_list)
 print(ft_tuple)
