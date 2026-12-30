@@ -1,4 +1,4 @@
-"""Loaded at start-up by tests/run.py (via PYTHONPATH) for every case.
+"""Loaded at start-up by tests/golden_run.py (via PYTHONPATH) for every case.
 
 matplotlib's show() opens a window; under the tests it saves each open
 figure to $FIGURE_PREFIX-<n>.png instead, so the plots become test outputs

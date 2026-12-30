@@ -1,5 +1,5 @@
 // Collect the five module repos into the hub: exercise sources, the cases each
-// repo's tests/run.py checks in CI, their recorded output and saved figures.
+// repo's tests check in CI, their recorded output and saved figures.
 //
 //   node hub/collect.mjs     reads ../python-data-N (or $MODULES_DIR/python-data-N)
 //
@@ -29,6 +29,7 @@ rmSync(figOut, { recursive: true, force: true });
 mkdirSync(figOut, { recursive: true });
 
 const data = { modules: {} };
+const runners = {};
 let total = 0, figures = 0;
 for (const [n, m] of Object.entries(meta)) {
   const dir = dirOf(n, m);
@@ -53,6 +54,7 @@ for (const [n, m] of Object.entries(meta)) {
     total++;
   }
   data.modules[n] = { title: m.title, summary: m.summary, repo: `${owner}/${m.repo}`, exercises };
+  runners[n] = ["tests/golden_run.py", "tests/run.py"].find((f) => existsSync(join(dir, f)));
 }
 writeFileSync(join(root, "web/src/data.gen.json"), JSON.stringify(data));
 
@@ -64,8 +66,8 @@ for (const [n, m] of Object.entries(data.modules)) {
   const out = [];
   out.push("---", `title: "Module ${n}: ${m.title}"`, `description: "${m.summary.replace(/"/g, "'")}"`, "---", "");
   out.push(esc(m.summary), "");
-  out.push(`Source: [${m.repo}](https://github.com/${m.repo}). \`tests/run.py\` runs every case below with Python 3.10 in CI and compares the output with the recording.`, "");
-  out.push("```bash", `git clone https://github.com/${m.repo}.git && cd ${name}`, ...(n === "1" || n === "2" ? ["pip install -r requirements.txt"] : []), "python tests/run.py", "```", "");
+  out.push(`Source: [${m.repo}](https://github.com/${m.repo}). \`${runners[n]}\` runs every case below with Python 3.10 in CI and compares the output with the recording.`, "");
+  out.push("```bash", `git clone https://github.com/${m.repo}.git && cd ${name}`, ...(n === "1" || n === "2" ? ["pip install -r requirements.txt"] : []), `python ${runners[n]}`, "```", "");
   for (const [ex, e] of Object.entries(m.exercises)) {
     out.push(`## ${ex} · ${esc(e.title)}`, "", esc(e.about), "");
     const src = Object.keys(e.files);

@@ -23,7 +23,7 @@ jobs:
       - name: flake8
         run: flake8 .
       - name: Recorded cases
-        run: python tests/run.py
+        run: python tests/golden_run.py
       - name: Build the ex09 package
         run: |
           python -m build ex09 --outdir /tmp/dist

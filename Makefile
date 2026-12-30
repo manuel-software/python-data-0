@@ -3,7 +3,7 @@
 # $MODULES_DIR).
 
 test: ## module 0's recorded cases (Python 3.10, needs tqdm)
-	python tests/run.py
+	python tests/golden_run.py
 
 lint: ## flake8
 	flake8 .
