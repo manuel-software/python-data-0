@@ -1,7 +1,7 @@
 // The runner: pick a module, an exercise and a case; run it as real Python in
 // the page (Pyodide) or replay what CI recorded, next to the source. Data comes
 // from hub/collect.mjs (data.gen.json), which reads each module's sources and
-// the cases its tests/run.py checks in CI.
+// the cases its tests check in CI.
 import raw from "./data.gen.json";
 import { highlight } from "./highlight";
 import { load, normalise, run as runPython, split } from "./python";
@@ -98,8 +98,8 @@ function replay() {
     figs.append(img);
   }
   $("#note").textContent = e.runnable
-    ? "Recorded by tests/run.py in CI with Python 3.10. Run it here: the same code, in CPython 3.10 compiled to WebAssembly."
-    : `Recorded by tests/run.py in CI with Python 3.10${c.figures.length ? "; plots are saved where plt.show() would open a window" : ""}. This one needs ${needs(e)}, so it is not run in the page.`;
+    ? "Recorded in CI with Python 3.10. Run it here: the same code, in CPython 3.10 compiled to WebAssembly."
+    : `Recorded in CI with Python 3.10${c.figures.length ? "; plots are saved where plt.show() would open a window" : ""}. This one needs ${needs(e)}, so it is not run in the page.`;
   document.body.dataset.result = "recorded";
 }
 

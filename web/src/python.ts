@@ -66,7 +66,7 @@ export async function run(id: string, files: Record<string, string>, argv: strin
   return String(await py.runPythonAsync(RUN));
 }
 
-// The same normalising tests/run.py does, so a live run can be compared with
+// The same normalising the recorded cases get, so a live run can be compared with
 // the recording.
 export function normalise(text: string): string {
   return text

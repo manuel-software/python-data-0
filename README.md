@@ -17,8 +17,8 @@ Part 0 of five small Python modules, and the hub for all five: the [docs](https:
 ```sh
 pip install -r requirements.txt   # flake8, tqdm, build
 (cd ex07 && python sos.py "sos")
-python tests/run.py               # every case below, compared with tests/out/
-python tests/run.py --update      # record new outputs
+python tests/golden_run.py        # every case below, compared with tests/out/
+python tests/golden_run.py --update  # record new outputs
 flake8 .
 python -m build ex09              # the ex09 package: a wheel and an sdist in ex09/dist/
 ```

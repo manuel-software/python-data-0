@@ -6,7 +6,7 @@ description: "How the hub is built: Make targets, collecting the five module rep
 ## Make targets
 
 ```bash
-make test       # tests/run.py: recorded cases of module 0
+make test       # tests/golden_run.py: recorded cases of module 0
 make lint       # flake8
 make hub        # collect the five modules (needs ../python-data-N or MODULES_DIR)
 make web        # the runner in web/dist
@@ -37,7 +37,8 @@ An exercise that imports numpy, pandas, matplotlib, Pillow or tqdm is marked as 
 
 ```text
 ex00/ … ex09/        exercises of module 0
-tests/run.py         recorded-run checker (same file in all five repos)
+tests/golden_run.py  recorded-run checker (a copy of golden-run 0.1.0)
+golden.cfg           how it runs and compares the exercises
 tests/cases.txt      the cases; tests/out/ the recordings
 hub/                 modules.json and collect.mjs
 web/                 the runner
